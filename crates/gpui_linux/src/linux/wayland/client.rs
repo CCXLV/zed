@@ -2422,6 +2422,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
                     }
                     let modifiers = state.modifiers;
                     drop(state);
+                    // TODO: Somewhere here has to be wrong
+                    println!("set_hovered to be true");
                     window.set_hovered(true);
                     // No Motion follows Enter unless the pointer keeps moving, so synthesize
                     // a MouseMove to establish hover at the entry position.
